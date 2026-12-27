@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MonoMark — Business Logo Creator</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:#050505;color:#fff;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.nav{height:70px;border-bottom:1px solid #242424;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:rgba(5,5,5,.88);backdrop-filter:blur(14px);z-index:10}
+.brand{font-weight:900;letter-spacing:2px;font-size:20px}
+.nav a{color:#aaa;text-decoration:none;margin-left:25px;font-size:14px}
+.hero{text-align:center;padding:90px 20px 55px}
+.badge{display:inline-block;border:1px solid #333;border-radius:999px;padding:8px 14px;color:#bbb;font-size:12px;margin-bottom:20px}
+h1{font-size:clamp(42px,8vw,92px);line-height:.95;letter-spacing:-5px}
+.hero p{color:#999;max-width:620px;margin:24px auto;font-size:17px;line-height:1.6}
+.cta{background:#fff;color:#000;border:0;border-radius:12px;padding:14px 24px;font-weight:800}
+.section{padding:45px 6%;max-width:1250px;margin:auto}
+.section h2{font-size:30px;margin-bottom:10px}
+.sub{color:#777;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.biz{background:#101010;border:1px solid #272727;border-radius:18px;padding:24px 14px;text-align:center;transition:.25s}
+.biz:hover,.biz.active{transform:translateY(-4px);border-color:#fff;background:#151515}
+.icon{font-size:38px;filter:grayscale(1);margin-bottom:10px}
+.biz span{display:block;font-weight:700}
+.editor{display:grid;grid-template-columns:290px 1fr;gap:18px;background:#0d0d0d;border:1px solid #242424;border-radius:24px;padding:18px}
+.controls{border:1px solid #252525;border-radius:18px;padding:20px}
+.controls label{display:block;color:#aaa;font-size:12px;margin:15px 0 7px}
+.controls input,.controls select{width:100%;background:#080808;color:#fff;border:1px solid #333;border-radius:10px;padding:11px}
+.controls input[type=range]{padding:0;accent-color:#fff}
+.preview{min-height:510px;border-radius:18px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 45%,#303030 0,#111 35%,#050505 75%)}
+.preview:before{content:"";position:absolute;width:220px;height:650px;background:rgba(255,255,255,.08);transform:rotate(30deg);animation:shine 4s infinite}
+@keyframes shine{0%{left:-50%}50%,100%{left:120%}}
+.logo{position:relative;text-align:center;z-index:1;transition:.2s}
+.logo-symbol{font-size:90px;line-height:1}
+.logo-text{font-weight:900;letter-spacing:3px;text-transform:uppercase;margin-top:8px;text-shadow:0 0 20px #fff}
+.templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.template{height:150px;border:1px solid #292929;border-radius:16px;background:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.template:hover{border-color:#fff}
+.explore{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.card{height:180px;border:1px solid #272727;border-radius:16px;background:linear-gradient(145deg,#1a1a1a,#080808);display:flex;align-items:center;justify-content:center;flex-direction:column}
+footer{text-align:center;color:#666;border-top:1px solid #222;padding:30px;margin-top:30px}
+@media(max-width:700px){.nav{padding:0 20px}.nav a{margin-left:10px}.editor{grid-template-columns:1fr}.preview{min-height:380px}h1{letter-spacing:-3px}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="brand">MONOMARK</div>
+  <div><a href="#business">Business</a><a href="#editor">Create</a><a href="#explore">Explore</a></div>
+</nav>
+
+<header class="hero">
+  <div class="badge">BLACK • WHITE • DYNAMIC</div>
+  <h1>YOUR BUSINESS.<br>YOUR MARK.</h1>
+  <p>Create a premium black-and-white business logo with symbols, typography and a live dynamic glass-style preview.</p>
+  <button class="cta" onclick="document.querySelector('#business').scrollIntoView({behavior:'smooth'})">CREATE YOUR LOGO →</button>
+</header>
+
+<section class="section" id="business">
+  <h2>Choose your business</h2>
+  <p class="sub">Pick a category to start with a matching symbol.</p>
+  <div class="grid" id="businessGrid"></div>
+</section>
+
+<section class="section" id="editor">
+  <h2>Live Logo Creator</h2>
+  <p class="sub">Change the text, font and effect. The preview updates instantly.</p>
+  <div class="editor">
+    <div class="controls">
+      <label>Business name</label>
+      <input id="name" value="TEA TIME" maxlength="24">
+      <label>Font</label>
+      <select id="font">
+        <option value="Arial Black">Bold</option>
+        <option value="Georgia">Classic</option>
+        <option value="Trebuchet MS">Modern</option>
+        <option value="Impact">Strong</option>
+        <option value="Courier New">Tech</option>
+      </select>
+      <label>Text size</label>
+      <input id="size" type="range" min="20" max="80" value="42">
+      <label>Logo scale</label>
+      <input id="scale" type="range" min="70" max="140" value="100">
+      <label>Distortion / glow</label>
+      <input id="glow" type="range" min="0" max="30" value="12">
+      <label>Symbol</label>
+      <select id="symbol"></select>
+      <button class="cta" style="width:100%;margin-top:20px" onclick="downloadLogo()">DOWNLOAD PNG</button>
+    </div>
+    <div class="preview" id="preview">
+      <div class="logo" id="logo">
+        <div class="logo-symbol" id="logoSymbol">☕</div>
+        <div class="logo-text" id="logoText">TEA TIME</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Premium Templates</h2>
+  <p class="sub">Starting points for different business styles.</p>
+  <div class="templates">
+    <div class="template" onclick="applyTemplate('MINIMAL')"><b>◯</b><span>MINIMAL</span></div>
+    <div class="template" onclick="applyTemplate('LUXE')"><b>◇</b><span>LUXE</span></div>
+    <div class="template" onclick="applyTemplate('MODERN')"><b>△</b><span>MODERN</span></div>
+    <div class="template" onclick="applyTemplate('MONO')"><b>✦</b><span>MONO</span></div>
+  </div>
+</section>
+
+<section class="section" id="explore">
+  <h2>Explore Ideas</h2>
+  <p class="sub">Example designs to spark your next logo idea.</p>
+  <div class="explore">
+    <div class="card"><div class="icon">☕</div><b>TEA HOUSE</b><small>Premium Tea</small></div>
+    <div class="card"><div class="icon">♜</div><b>URBAN FIT</b><small>Men's Wear</small></div>
+    <div class="card"><div class="icon">✂</div><b>MONO SALON</b><small>Beauty</small></div>
+    <div class="card"><div class="icon">⌁</div><b>BYTE LAB</b><small>Technology</small></div>
+  </div>
+</section>
+
+<footer>MONOMARK — Create a mark for your business.</footer>
+
+<script>
+const businesses=[
+ ["Tea Shop","☕"],["Men's Wear","👕"],["Restaurant","🍔"],["Salon","✂"],["Electronics","▣"],
+ ["Bike Shop","🏍"],["Computer","▱"],["General Store","⌂"],["Bakery","♨"],["Gym","✦"]
+];
+const grid=document.getElementById("businessGrid"), symbol=document.getElementById("symbol");
+businesses.forEach(([name,ico],i)=>{
+ const b=document.createElement("button"); b.className="biz"+(i===0?" active":"");
+ b.innerHTML=`<div class="icon">${ico}</div><span>${name}</span>`;
+ b.onclick=()=>selectBusiness(i,b); grid.appendChild(b);
+ const o=document.createElement("option");o.value=ico;o.textContent=name+" symbol";symbol.appendChild(o);
+});
+function selectBusiness(i,b){
+ document.querySelectorAll(".biz").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+ symbol.value=businesses[i][1];
+ document.getElementById("name").value=businesses[i][0].toUpperCase();
+ update();
+ document.getElementById("editor").scrollIntoView({behavior:"smooth"});
+}
+function update(){
+ const text=document.getElementById("name").value||"YOUR BUSINESS";
+ const logoText=document.getElementById("logoText");
+ logoText.textContent=text;
+ logoText.style.fontFamily=document.getElementById("font").value;
+ logoText.style.fontSize=document.getElementById("size").value+"px";
+ document.getElementById("logoSymbol").textContent=document.getElementById("symbol").value;
+ const s=document.getElementById("scale").value/100;
+ document.getElementById("logo").style.transform=`scale(${s})`;
+ document.getElementById("logoText").style.textShadow=`0 0 ${document.getElementById("glow").value}px #fff`;
+}
+["name","font","size","scale","glow","symbol"].forEach(id=>document.getElementById(id).addEventListener("input",update));
+function applyTemplate(t){
+ const fonts={MINIMAL:"Trebuchet MS",LUXE:"Georgia",MODERN:"Arial Black",MONO:"Courier New"};
+ document.getElementById("font").value=fonts[t]; update();
+}
+function downloadLogo(){
+ const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
+ canvas.width=1200;canvas.height=800;
+ ctx.fillStyle="#050505";ctx.fillRect(0,0,1200,800);
+ ctx.fillStyle="#fff";ctx.textAlign="center";
+ const font=document.getElementById("font").value;
+ const size=Number(document.getElementById("size").value)*1.8;
+ ctx.font=`bold ${size}px "${font}"`;
+ ctx.fillText(document.getElementById("symbol").value,600,350);
+ ctx.font=`900 ${size}px "${font}"`;
+ ctx.fillText(document.getElementById("name").value.toUpperCase(),600,480);
+ const a=document.createElement("a");a.download="monomark-logo.png";a.href=canvas.toDataURL("image/png");a.click();
+}
+update();
+</script>
+</body>
+</html>
